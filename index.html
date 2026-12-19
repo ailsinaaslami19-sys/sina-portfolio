@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="fa" dir="rtl" data-theme="dark-purple">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>علی‌سینا اسلمی | تجربه دیجیتال خلاقانه</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;600;800;900&family=Space+Grotesk:wght@400;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+    <!-- بوم سه‌بعدی پس‌زمینه -->
+    <canvas id="webgl-canvas"></canvas>
+
+    <!-- ماوس سفارشی -->
+    <div class="custom-cursor" id="cursor"></div>
+    <div class="custom-cursor-follower" id="cursorFollower"></div>
+
+    <!-- نوار پیشرفت بالای صفحه -->
+    <div class="scroll-progress" id="progress"></div>
+
+    <!-- ✅ جدید #۲: شناور واتساپ و تلگرام -->
+    <div class="social-float">
+        <a href="https://wa.me/93796764581" target="_blank" rel="noopener" class="social-btn whatsapp"
+            aria-label="WhatsApp" title="واتساپ">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                <path
+                    d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z" />
+            </svg>
+        </a>
+        <a href="https://t.me/+93796764581" target="_blank" rel="noopener" class="social-btn telegram"
+            aria-label="Telegram" title="تلگرام">
+            <svg viewBox="0 0 24 24" fill="currentColor" width="22" height="22">
+                <path
+                    d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z" />
+            </svg>
+        </a>
+    </div>
+
+    <!-- صفحه لودینگ -->
+    <div id="loader">
+        <div class="loader-content">
+            <div class="loader-logo">
+                <!-- ✅ جدید #۶: عکس به جای ع‌س -->
+                <img src="profile.jpg" alt="علی‌سینا اسلمی" class="loader-avatar">
+                <span>.</span>
+            </div>
+            <div class="loader-bar">
+                <div class="loader-bar-fill"></div>
+            </div>
+            <p data-fa="در حال آماده‌سازی تجربه شما..." data-en="Preparing your experience...">در حال آماده‌سازی تجربه
+                شما...</p>
+        </div>
+    </div>
+
+    <!-- لایه رابط کاربری -->
+    <div class="ui-layer">
+
+        <!-- منو -->
+        <nav class="navbar">
+            <!-- ✅ جدید #۶: عکس به جای ع‌س در لوگو -->
+            <a href="#home" class="logo magnetic">
+                <img src="profile.jpg" alt="علی‌سینا اسلمی" class="logo-avatar">
+                <span>.</span>
+            </a>
+            <div class="nav-links" id="navLinks">
+                <a href="#home" data-text="خانه" data-fa="خانه" data-en="Home">خانه</a>
+                <a href="#about" data-text="درباره" data-fa="درباره" data-en="About">درباره</a>
+                <a href="#skills" data-text="مهارت‌ها" data-fa="مهارت‌ها" data-en="Skills">مهارت‌ها</a>
+                <a href="#projects" data-text="پروژه‌ها" data-fa="پروژه‌ها" data-en="Projects">پروژه‌ها</a>
+                <a href="#journey" data-text="مسیر" data-fa="مسیر" data-en="Journey">مسیر</a>
+                <a href="#contact" data-text="تماس" data-fa="تماس" data-en="Contact">تماس</a>
+            </div>
+            <!-- ✅ جدید #۱ و #۳: دکمه‌های زبان و تم -->
+            <div class="nav-controls">
+                <button class="ctrl-btn" id="langBtn" aria-label="تغییر زبان" title="تغییر زبان">EN</button>
+                <button class="ctrl-btn" id="themeBtn" aria-label="تغییر تم" title="تغییر تم">🎨</button>
+            </div>
+            <button class="menu-btn" id="menuBtn" aria-label="باز کردن منو">☰</button>
+        </nav>
+
+        <!-- بخش ۱: هیرو سینمایی -->
+        <section class="section hero-section" id="home">
+            <div class="hero-bg-text">CREATIVE</div>
+
+            <div class="hero-content parallax">
+                <div class="badge">
+                    <span class="dot"></span>
+                    <span data-fa="در دسترس برای همکاری" data-en="Available for work">در دسترس برای همکاری</span>
+                </div>
+                <h1 class="hero-title">
+                    <span class="word" data-fa="علی‌سینا" data-en="Ali Sina">علی‌سینا</span>
+                    <span class="word accent" data-fa="اسلمی" data-en="Aslami">اسلمی</span>
+                </h1>
+                <p class="hero-subtitle" data-fa="توسعه‌دهنده فرانت‌اند · طراح رابط کاربری · خالق تجربه‌ها"
+                    data-en="Front-End Developer · UI/UX Designer · Experience Creator">
+                    توسعه‌دهنده فرانت‌اند · طراح رابط کاربری · خالق تجربه‌ها
+                </p>
+                <p class="hero-desc"
+                    data-fa="دانش‌آموز پایه یازدهم از هرات، افغانستان. عاشق تبدیل ایده‌های خام به تجربه‌های دیجیتالی زنده و نفس‌گیر با کد و طراحی."
+                    data-en="Grade 11 student from Herat, Afghanistan. Passionate about turning raw ideas into vivid, breathtaking digital experiences with code and design.">
+                    دانش‌آموز پایه دوازدهم از هرات، افغانستان. عاشق تبدیل ایده‌های خام به تجربه‌های دیجیتالی زنده و
+                    نفس‌گیر با کد و طراحی.
+                </p>
+                <div class="hero-actions">
+                    <a href="#projects" class="btn btn-primary magnetic" data-fa="کاوش در پروژه‌ها ↗"
+                        data-en="Explore Projects ↗">کاوش در پروژه‌ها ↗</a>
+                    <a href="#contact" class="btn btn-outline magnetic" data-fa="تماس با من" data-en="Contact Me">تماس
+                        با
+                        من</a>
+                </div>
+            </div>
+
+            <div class="hero-side-info">
+                <div class="info-item">
+                    <span class="label" data-fa="موقعیت" data-en="Location">موقعیت</span>
+                    <span class="value" data-fa="هرات، افغانستان" data-en="Herat, Afghanistan">هرات، افغانستان</span>
+                </div>
+                <div class="info-item">
+                    <span class="label" data-fa="وضعیت" data-en="Status">وضعیت</span>
+                    <span class="value status" data-fa="● آماده همکاری" data-en="● Available">● آماده همکاری</span>
+                </div>
+                <div class="info-item">
+                    <span class="label" data-fa="تمرکز" data-en="Focus">تمرکز</span>
+                    <span class="value">Front-End · UI/UX</span>
+                </div>
+            </div>
+
+            <div class="scroll-hint">
+                <span>SCROLL</span>
+                <div class="line"></div>
+            </div>
+        </section>
+
+        <!-- نوار متحرک شعارها -->
+        <div class="marquee-section">
+            <div class="marquee">
+                <div class="marquee-content">
+                    <span>HTML5 ✦</span><span>CSS3 ✦</span><span>JavaScript ✦</span><span>Responsive ✦</span><span>UI/UX
+                        ✦</span><span>Design ✦</span><span>Code ✦</span><span>Creative ✦</span>
+                    <span>HTML5 ✦</span><span>CSS3 ✦</span><span>JavaScript ✦</span><span>Responsive ✦</span><span>UI/UX
+                        ✦</span><span>Design ✦</span><span>Code ✦</span><span>Creative ✦</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- بخش ۲: درباره من -->
+        <section class="section" id="about">
+            <div class="section-header">
+                <span class="section-num">01</span>
+                <h2 class="section-title" data-fa="درباره من" data-en="About Me">درباره <span>من</span></h2>
+                <span class="section-line"></span>
+            </div>
+
+            <div class="bento-grid">
+                <div class="bento-item big glass tilt">
+                    <h3 data-fa="داستان من" data-en="My Story">داستان من</h3>
+                    <p data-fa="من یک دانش‌آموز پایه یازدهم با انگیزه و سخت‌کوش از هرات هستم که علاقه زیادی به طراحی وب، برنامه‌نویسی و حسابداری دارم. دوره‌های آموزشی مهارت‌های کامپیوتری، حسابداری و زبان انگلیسی را در مرکز آموزشی استاد عطایی به پایان رسانده‌ام و در حال حاضر به عنوان کارآموز در همان‌جا مشغول به کار هستم."
+                        data-en="I am a motivated and hardworking Grade 11 student from Herat, passionate about web design, programming, and accounting. I have completed training courses in Computer Skills, Accounting, and English at Ustad Attai Educational Center, and I am currently gaining practical experience as an intern there.">
+                        من یک دانش‌آموز پایه دوازدهم با انگیزه و سخت‌کوش از هرات هستم که علاقه زیادی به طراحی وب،
+                        برنامه‌نویسی و حسابداری دارم. دوره‌های آموزشی مهارت‌های کامپیوتری، حسابداری و زبان انگلیسی را در
+                        مرکز آموزشی استاد عطایی به پایان رسانده‌ام و در حال حاضر به عنوان کارآموز در همان‌جا مشغول به
+                        کار هستم.</p>
+                    <div class="bento-tags">
+                        <span data-fa="خلاق" data-en="Creative">خلاق</span>
+                        <span data-fa="سخت‌کوش" data-en="Hardworking">سخت‌کوش</span>
+                        <span data-fa="علاقه‌مند به یادگیری" data-en="Eager Learner">علاقه‌مند به یادگیری</span>
+                    </div>
+                </div>
+
+                <div class="bento-item glass tilt">
+                    <div class="counter-box">
+                        <span class="num" data-target="13">0</span>
+                        <span class="label" data-fa="پروژه" data-en="Projects">پروژه</span>
+                    </div>
+                </div>
+
+                <div class="bento-item glass tilt">
+                    <div class="counter-box">
+                        <span class="num" data-target="3">0</span>
+                        <span class="label" data-fa="دوره" data-en="Courses">دوره</span>
+                    </div>
+                </div>
+
+                <div class="bento-item glass tilt">
+                    <div class="counter-box">
+                        <span class="num" data-target="12">0</span>
+                        <span class="label" data-fa="پایه تحصیلی" data-en="Grade">پایه تحصیلی</span>
+                    </div>
+                </div>
+
+                <div class="bento-item wide glass tilt">
+                    <h3 data-fa="هدف من" data-en="My Goal">هدف من</h3>
+                    <p data-fa="تبدیل شدن به یک توسعه‌دهنده تمام‌عیار (Full-Stack) و ساخت محصولاتی که زندگی کاربران را آسان‌تر و لذت‌بخش‌تر کنند."
+                        data-en="Becoming a full-stack developer and building products that make users' lives easier and more enjoyable.">
+                        تبدیل شدن به یک توسعه‌دهنده تمام‌عیار (Full-Stack) و ساخت محصولاتی که زندگی کاربران را آسان‌تر و
+                        لذت‌بخش‌تر کنند.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش ۳: خدمات -->
+        <section class="section" id="services">
+            <div class="section-header">
+                <span class="section-num">02</span>
+                <h2 class="section-title" data-fa="خدماتی که ارائه می‌دهم" data-en="Services I Offer">خدماتی که
+                    <span>ارائه می‌دهم</span>
+                </h2>
+                <span class="section-line"></span>
+            </div>
+
+            <div class="services-grid">
+                <div class="service-card glass tilt">
+                    <div class="service-icon">💻</div>
+                    <h3 data-fa="توسعه فرانت‌اند" data-en="Front-End Development">توسعه فرانت‌اند</h3>
+                    <p data-fa="ساخت وب‌سایت‌های سریع، مدرن و واکنش‌گرا با استفاده از جدیدترین تکنولوژی‌های وب."
+                        data-en="Building fast, modern, and responsive websites using the latest web technologies.">
+                        ساخت وب‌سایت‌های سریع، مدرن و واکنش‌گرا با استفاده از جدیدترین تکنولوژی‌های وب.</p>
+                    <span class="service-num">01</span>
+                </div>
+                <div class="service-card glass tilt">
+                    <div class="service-icon">🎨</div>
+                    <h3 data-fa="طراحی رابط کاربری" data-en="UI/UX Design">طراحی رابط کاربری</h3>
+                    <p data-fa="طراحی رابط‌هایی زیبا، کاربرپسند و مدرن که تجربه کاربر را لذت‌بخش می‌کند."
+                        data-en="Designing beautiful, user-friendly, and modern interfaces that delight users.">
+                        طراحی رابط‌هایی زیبا، کاربرپسند و مدرن که تجربه کاربر را لذت‌بخش می‌کند.</p>
+                    <span class="service-num">02</span>
+                </div>
+                <div class="service-card glass tilt">
+                    <div class="service-icon">📱</div>
+                    <h3 data-fa="طراحی واکنش‌گرا" data-en="Responsive Design">طراحی واکنش‌گرا</h3>
+                    <p data-fa="اطمینان از نمایش بی‌نقص وب‌سایت روی تمام دستگاه‌ها از موبایل تا دسکتاپ."
+                        data-en="Ensuring flawless display on all devices, from mobile to desktop.">
+                        اطمینان از نمایش بی‌نقص وب‌سایت روی تمام دستگاه‌ها از موبایل تا دسکتاپ.</p>
+                    <span class="service-num">03</span>
+                </div>
+                <div class="service-card glass tilt">
+                    <div class="service-icon">⚡</div>
+                    <h3 data-fa="بهینه‌سازی سرعت" data-en="Speed Optimization">بهینه‌سازی سرعت</h3>
+                    <p data-fa="بهبود عملکرد و سرعت بارگذاری وب‌سایت برای تجربه‌ای روان‌تر و بهتر."
+                        data-en="Improving website performance and loading speed for a smoother experience.">
+                        بهبود عملکرد و سرعت بارگذاری وب‌سایت برای تجربه‌ای روان‌تر و بهتر.</p>
+                    <span class="service-num">04</span>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش ۴: مهارت‌ها -->
+        <section class="section" id="skills">
+            <div class="section-header">
+                <span class="section-num">03</span>
+                <h2 class="section-title" data-fa="مهارت‌های فنی" data-en="Technical Skills">مهارت‌های
+                    <span>فنی</span>
+                </h2>
+                <span class="section-line"></span>
+            </div>
+
+            <div class="skills-container">
+                <div class="skill-card glass">
+                    <div class="skill-top">
+                        <span class="skill-icon">🌐</span>
+                        <span class="skill-percent">90%</span>
+                    </div>
+                    <h3>HTML5 & CSS3</h3>
+                    <div class="bar">
+                        <div class="fill" style="--w:90%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card glass">
+                    <div class="skill-top">
+                        <span class="skill-icon">⚡</span>
+                        <span class="skill-percent">80%</span>
+                    </div>
+                    <h3>JavaScript</h3>
+                    <div class="bar">
+                        <div class="fill" style="--w:80%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card glass">
+                    <div class="skill-top">
+                        <span class="skill-icon">📱</span>
+                        <span class="skill-percent">85%</span>
+                    </div>
+                    <h3>Responsive Design</h3>
+                    <div class="bar">
+                        <div class="fill" style="--w:85%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card glass">
+                    <div class="skill-top">
+                        <span class="skill-icon">🎨</span>
+                        <span class="skill-percent">75%</span>
+                    </div>
+                    <h3>UI/UX Design</h3>
+                    <div class="bar">
+                        <div class="fill" style="--w:75%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card glass">
+                    <div class="skill-top">
+                        <span class="skill-icon">📊</span>
+                        <span class="skill-percent">80%</span>
+                    </div>
+                    <h3>Microsoft Office</h3>
+                    <div class="bar">
+                        <div class="fill" style="--w:80%"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card glass">
+                    <div class="skill-top">
+                        <span class="skill-icon">🧩</span>
+                        <span class="skill-percent">85%</span>
+                    </div>
+                    <h3>Problem Solving</h3>
+                    <div class="bar">
+                        <div class="fill" style="--w:85%"></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش ۵: پروژه‌ها (گالری لوکس) -->
+        <section class="section" id="projects">
+            <div class="section-header">
+                <span class="section-num">04</span>
+                <h2 class="section-title" data-fa="پروژه‌های منتخب" data-en="Featured Projects">پروژه‌های
+                    <span>منتخب</span>
+                </h2>
+                <span class="section-line"></span>
+            </div>
+
+            <div class="projects-gallery">
+
+                <!-- پروژه 1: AnimeLand -->
+                <article class="gallery-item featured">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1578632767115-351597cf2477?w=1200&q=80"
+                            alt="AnimeLand Project" loading="lazy">
+                        <div class="gallery-overlay"></div>
+                        <div class="gallery-shine"></div>
+                        <span class="gallery-badge" data-fa="ویژه" data-en="Featured">ویژه</span>
+                    </div>
+                    <div class="gallery-content">
+                        <div class="gallery-header">
+                            <span class="gallery-cat">Web App · 2025</span>
+                            <span class="gallery-arrow">↗</span>
+                        </div>
+                        <h3>AnimeLand</h3>
+                        <p data-fa="وب‌سایت انیمه با رابط کاربری جذاب و مدرن، همراه با گالری و اطلاعات شخصیت‌ها."
+                            data-en="Anime website with an attractive modern UI, gallery and character info.">
+                            وب‌سایت انیمه با رابط کاربری جذاب و مدرن، همراه با گالری و اطلاعات شخصیت‌ها.</p>
+                        <div class="gallery-tags">
+                            <span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- پروژه 2: Car Wash -->
+                <article class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?w=800&q=80"
+                            alt="Car Wash Baloch Project" loading="lazy">
+                        <div class="gallery-overlay"></div>
+                        <div class="gallery-shine"></div>
+                    </div>
+                    <div class="gallery-content">
+                        <div class="gallery-header">
+                            <span class="gallery-cat">Business · 2025</span>
+                            <span class="gallery-arrow">↗</span>
+                        </div>
+                        <h3>Car Wash Baloch</h3>
+                        <p data-fa="وب‌سایت تجاری برای کارواش و قالیشویی بلوچ با سیستم نوبت‌دهی آنلاین."
+                            data-en="Business website for Car Wash & Carpet Cleaning Baloch with online booking.">
+                            وب‌سایت تجاری برای کارواش و قالیشویی بلوچ با سیستم نوبت‌دهی آنلاین.</p>
+                        <div class="gallery-tags">
+                            <span>Responsive</span><span>UI/UX</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- پروژه 3: Admin Panel -->
+                <article class="gallery-item">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=800&q=80"
+                            alt="Admin Panel Project" loading="lazy">
+                        <div class="gallery-overlay"></div>
+                        <div class="gallery-shine"></div>
+                    </div>
+                    <div class="gallery-content">
+                        <div class="gallery-header">
+                            <span class="gallery-cat">Dashboard · 2025</span>
+                            <span class="gallery-arrow">↗</span>
+                        </div>
+                        <h3>Admin Panel</h3>
+                        <p data-fa="سیستم داشبورد مدیریتی کامل برای برنامه‌های تحت وب با نمودارهای زنده."
+                            data-en="A complete admin dashboard system for web applications with live charts.">
+                            سیستم داشبورد مدیریتی کامل برای برنامه‌های تحت وب با نمودارهای زنده.</p>
+                        <div class="gallery-tags">
+                            <span>Chart.js</span><span>REST API</span>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- پروژه 4: Nova Mart -->
+                <article class="gallery-item featured">
+                    <div class="gallery-image">
+                        <img src="https://images.unsplash.com/photo-1556742049-0cfed4f6a45d?w=1200&q=80"
+                            alt="Nova Mart Project" loading="lazy">
+                        <div class="gallery-overlay"></div>
+                        <div class="gallery-shine"></div>
+                        <span class="gallery-badge" data-fa="ویژه" data-en="Featured">ویژه</span>
+                    </div>
+                    <div class="gallery-content">
+                        <div class="gallery-header">
+                            <span class="gallery-cat">E-commerce · 2025</span>
+                            <span class="gallery-arrow">↗</span>
+                        </div>
+                        <h3>Nova Mart</h3>
+                        <p data-fa="فروشگاه اینترنتی با تجربه خرید روان، سبد خرید پویا و پرداخت امن."
+                            data-en="An online store with a smooth shopping experience, dynamic cart and secure payment.">
+                            فروشگاه اینترنتی با تجربه خرید روان، سبد خرید پویا و پرداخت امن.</p>
+                        <div class="gallery-tags">
+                            <span>E-commerce</span><span>Payment</span><span>Cart System</span>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- بخش ۶: مسیر کاری -->
+        <section class="section" id="journey">
+            <div class="section-header">
+                <span class="section-num">05</span>
+                <h2 class="section-title" data-fa="مسیر کاری من" data-en="My Journey">مسیر <span>کاری من</span></h2>
+                <span class="section-line"></span>
+            </div>
+
+            <div class="timeline-new">
+                <div class="timeline-card glass tilt">
+                    <div class="timeline-date" data-fa="۱۴۰۵ — اکنون" data-en="2026 — Present">۱۴۰۵ — اکنون</div>
+                    <div class="timeline-dot"></div>
+                    <h3 data-fa="کارآموز توسعه وب" data-en="Web Development Intern">کارآموز توسعه وب</h3>
+                    <p class="timeline-place" data-fa="مرکز آموزشی استاد عطایی"
+                        data-en="Ustad Attai Educational Center">
+                        مرکز آموزشی استاد عطایی</p>
+                    <p data-fa="کسب تجربه عملی در توسعه وب و مهارت‌های کامپیوتری، همکاری در پروژه‌های واقعی."
+                        data-en="Gaining practical experience in web development and computer skills, collaborating on real projects.">
+                        کسب تجربه عملی در توسعه وب و مهارت‌های کامپیوتری، همکاری در پروژه‌های واقعی.</p>
+                </div>
+
+                <div class="timeline-card glass tilt">
+                    <div class="timeline-date" data-fa="۱۴۰۵ (۲۰۲۶)" data-en="2026">۱۴۰۵ (۲۰۲۶)</div>
+                    <div class="timeline-dot"></div>
+                    <h3 data-fa="دوره‌های تکمیل شده" data-en="Completed Courses">دوره‌های تکمیل شده</h3>
+                    <p class="timeline-place" data-fa="مرکز آموزشی استاد عطایی"
+                        data-en="Ustad Attai Educational Center">
+                        مرکز آموزشی استاد عطایی</p>
+                    <p data-fa="مهارت‌های کامپیوتری، حسابداری و زبان انگلیسی با نمرات عالی."
+                        data-en="Computer skills, accounting, and English language courses with excellent grades.">
+                        مهارت‌های کامپیوتری، حسابداری و زبان انگلیسی با نمرات عالی.</p>
+                </div>
+
+                <div class="timeline-card glass tilt">
+                    <div class="timeline-date" data-fa="اکنون" data-en="Present">اکنون</div>
+                    <div class="timeline-dot"></div>
+                    <h3 data-fa="پایه یازدهم" data-en="Grade 11">پایه یازدهم</h3>
+                    <p class="timeline-place" data-fa="دبیرستان انقلاب" data-en="Eqlab High School">دبیرستان انقلاب</p>
+                    <p data-fa="در حال تحصیل و بهبود مستمر مهارت‌های علمی و فنی خود."
+                        data-en="Currently studying and continuously improving my academic and technical skills.">
+                        در حال تحصیل و بهبود مستمر مهارت‌های علمی و فنی خود.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش ۷: نظرات -->
+        <section class="section" id="testimonials">
+            <div class="section-header">
+                <span class="section-num">06</span>
+                <h2 class="section-title" data-fa="نظر همکاران" data-en="What Colleagues Say">نظر
+                    <span>همکاران</span>
+                </h2>
+                <span class="section-line"></span>
+            </div>
+
+            <div class="testimonials-grid">
+                <div class="testimonial glass tilt">
+                    <div class="quote">"</div>
+                    <p data-fa="علی‌سینا همیشه با خلاقیت و پشتکار کار می‌کند. پروژه‌های او همیشه فراتر از انتظار است."
+                        data-en="Ali Sina always works with creativity and dedication. His projects always exceed expectations.">
+                        علی‌سینا همیشه با خلاقیت و پشتکار کار می‌کند. پروژه‌های او همیشه فراتر از انتظار است.</p>
+                    <div class="author">
+                        <div class="avatar">ا</div>
+                        <div>
+                            <strong data-fa="استاد احمد" data-en="Ustad Ahmad">استاد احمد</strong>
+                            <span data-fa="مربی مرکز استاد عطایی" data-en="Instructor at Ustad Attai Center">مربی مرکز
+                                استاد عطایی</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial glass tilt">
+                    <div class="quote">"</div>
+                    <p data-fa="همکاری با او باعث شد وب‌سایت ما ظاهری مدرن و حرفه‌ای پیدا کند."
+                        data-en="Working with him gave our website a modern and professional look.">
+                        همکاری با او باعث شد وب‌سایت ما ظاهری مدرن و حرفه‌ای پیدا کند.</p>
+                    <div class="author">
+                        <div class="avatar">ب</div>
+                        <div>
+                            <strong data-fa="بلوچ" data-en="Baloch">بلوچ</strong>
+                            <span data-fa="مدیر کارواش بلوچ" data-en="Manager of Baloch Car Wash">مدیر کارواش
+                                بلوچ</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="testimonial glass tilt">
+                    <div class="quote">"</div>
+                    <p data-fa="دقت در جزئیات و سرعت عمل او قابل تحسین است. حتماً دوباره همکاری می‌کنیم."
+                        data-en="His attention to detail and speed are admirable. We will definitely work together again.">
+                        دقت در جزئیات و سرعت عمل او قابل تحسین است. حتماً دوباره همکاری می‌کنیم.</p>
+                    <div class="author">
+                        <div class="avatar">ن</div>
+                        <div>
+                            <strong data-fa="نوید" data-en="Navid">نوید</strong>
+                            <span data-fa="بنیان‌گذار Nova Mart" data-en="Founder of Nova Mart">بنیان‌گذار Nova
+                                Mart</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- بخش ۸: تماس -->
+        <section class="section" id="contact">
+            <div class="section-header">
+                <span class="section-num">07</span>
+                <h2 class="section-title" data-fa="بیایید گفتگو کنیم" data-en="Let's Talk">بیایید
+                    <span>گفتگو کنیم</span>
+                </h2>
+                <span class="section-line"></span>
+            </div>
+
+            <div class="contact-big glass tilt">
+                <h3 class="contact-title" data-fa="ایده‌ای در ذهن دارید؟<br>بیایید آن را <span>واقعی</span> کنیم."
+                    data-en="Have an idea in mind?<br>Let's make it <span>real</span>.">
+                    ایده‌ای در ذهن دارید؟<br>بیایید آن را <span>واقعی</span> کنیم.
+                </h3>
+                <p class="contact-desc"
+                    data-fa="من همیشه آماده همکاری در پروژه‌های جدید و چالش‌برانگیز هستم. همین حالا پیام بفرستید."
+                    data-en="I'm always ready to collaborate on new and challenging projects. Send me a message right now.">
+                    من همیشه آماده همکاری در پروژه‌های جدید و چالش‌برانگیز هستم. همین حالا پیام بفرستید.</p>
+
+                <div class="contact-grid">
+                    <!-- ✅ جدید #۴: کلیک روی ایمیل -->
+                    <a href="mailto:alisinaaslami@gmail.com" class="contact-item magnetic">
+                        <span class="ci-icon">✉️</span>
+                        <div>
+                            <span class="ci-label" data-fa="ایمیل" data-en="Email">ایمیل</span>
+                            <span class="ci-value">alisinaaslami@gmail.com</span>
+                        </div>
+                    </a>
+
+                    <!-- شماره جدید -->
+                    <a href="https://wa.me/93796764581" target="_blank" rel="noopener" class="contact-item magnetic">
+                        <span class="ci-icon">💬</span>
+                        <div>
+                            <span class="ci-label" data-fa="واتساپ" data-en="WhatsApp">واتساپ</span>
+                            <span class="ci-value">+93 796 764 581</span>
+                        </div>
+                    </a>
+
+                    <a href="https://t.me/+93796764581" target="_blank" rel="noopener" class="contact-item magnetic">
+                        <span class="ci-icon">✈️</span>
+                        <div>
+                            <span class="ci-label" data-fa="تلگرام" data-en="Telegram">تلگرام</span>
+                            <span class="ci-value">+93 796 764 581</span>
+                        </div>
+                    </a>
+
+                    <a href="tel:+93796764581" class="contact-item magnetic">
+                        <span class="ci-icon">📞</span>
+                        <div>
+                            <span class="ci-label" data-fa="تلفن" data-en="Phone">تلفن</span>
+                            <span class="ci-value">0796764581</span>
+                        </div>
+                    </a>
+
+                    <!-- ✅ جدید #۵: کلیک روی موقعیت -->
+                    <a href="https://www.google.com/maps/search/Herat,+Afghanistan" target="_blank" rel="noopener"
+                        class="contact-item magnetic contact-item-wide">
+                        <span class="ci-icon">📍</span>
+                        <div>
+                            <span class="ci-label" data-fa="موقعیت" data-en="Location">موقعیت</span>
+                            <span class="ci-value" data-fa="هرات، افغانستان (روی نقشه ببینید)"
+                                data-en="Herat, Afghanistan (view on map)">هرات، افغانستان (روی نقشه ببینید)</span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- فوتر -->
+        <footer class="footer">
+            <div class="footer-content">
+                <!-- ✅ جدید #۶: عکس در فوتر -->
+                <div class="footer-logo">
+                    <img src="profile.jpg" alt="علی‌سینا اسلمی" class="footer-avatar">
+                    <span>.</span>
+                </div>
+                <p>
+                    © ۲۰۲۶
+                    <span data-fa="علی‌سینا اسلمی" data-en="Ali Sina Aslami">علی‌سینا اسلمی</span>
+                    —
+                    <span data-fa="ساخته شده با" data-en="Built with">ساخته شده با</span>
+                    <span class="heart">❤</span>
+                    <span data-fa="و کد" data-en="and code">و کد</span>
+                </p>
+                <div class="footer-socials">
+                    <a href="https://github.com/" target="_blank" rel="noopener" class="magnetic">GitHub</a>
+                    <a href="https://linkedin.com/" target="_blank" rel="noopener" class="magnetic">LinkedIn</a>
+                    <a href="mailto:alisinaaslami@gmail.com" class="magnetic">Email</a>
+                </div>
+            </div>
+        </footer>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
